@@ -1,24 +1,34 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import AuthButton from "@/components/ui/AuthButton";
 import { useRouter } from "next/navigation";
-
+import { useRouteLoader } from "@/components/providers/RouteLoaderProvider";
 
 export default function Navbar() {
     const router = useRouter();
+    const { show, hide } = useRouteLoader();
     const [isOpen, setIsOpen] = useState(false);
 
     const navLinks = [
-        {name: "Chat", href: "/chat"},
+        { name: "Chat", href: "/chat" },
         { name: "Features", href: "/features" },
         { name: "About", href: "/about" },
         { name: "Contact", href: "/contact" },
-        
     ];
+
+    // 🔹 Handle Navigation With Loader
+    const handleNavigation = async (href: string) => {
+        show();
+
+        await router.push(href);
+
+        setTimeout(() => {
+            hide();
+        }, 400); // small delay to avoid flash
+    };
 
     return (
         <>
@@ -31,13 +41,17 @@ export default function Navbar() {
                     <div className="flex items-center justify-between px-6 md:px-10 py-3">
 
                         {/* LOGO */}
-                        <div className="flex items-center gap-3 cursor-pointer" onClick={ () => router.push("/") }>
+                        <div
+                            className="flex items-center gap-3 cursor-pointer"
+                            onClick={() => handleNavigation("/")}
+                        >
                             <Image
-                                src="/favicon.ico"
+                                src="/logo.png"
                                 alt="Duffers Logo"
                                 width={42}
                                 height={42}
                             />
+
                             <span
                                 className="text-xl font-bold 
                 bg-linear-to-r from-sky-400 to-purple-400 
@@ -48,31 +62,30 @@ export default function Navbar() {
                         </div>
 
                         {/* DESKTOP LINKS */}
-                        <div className="hidden md:flex items-center gap-8 text-gray-500 font-medium">
+                        <div className="hidden md:flex items-center gap-8 text-gray-400 font-medium">
                             {navLinks.map((link) => (
-                                <Link
+                                <button
                                     key={link.name}
-                                    href={link.href}
+                                    onClick={() => handleNavigation(link.href)}
                                     className="relative group"
                                 >
                                     {link.name}
 
-                                    {/* Hover underline */}
                                     <span
                                         className="absolute left-0 -bottom-1 h-0.5 w-0 
                     bg-linear-to-r from-sky-400 to-purple-400
-                    transition-all duration-300 group-hover:w-full "
+                    transition-all duration-300 group-hover:w-full"
                                     />
-                                </Link>
+                                </button>
                             ))}
                         </div>
 
-                        {/* DESKTOP AUTH TOGGLE */}
+                        {/* DESKTOP AUTH */}
                         <div className="hidden md:block">
                             <AuthButton />
                         </div>
 
-                        {/* MOBILE MENU BUTTON */}
+                        {/* MOBILE MENU */}
                         <button
                             onClick={() => setIsOpen(true)}
                             className="md:hidden text-white"
@@ -121,21 +134,25 @@ export default function Navbar() {
 
                 {/* LINKS */}
                 <div className="flex flex-col gap-6 p-6 text-gray-200">
+
                     {navLinks.map((link) => (
-                        <Link
+                        <button
                             key={link.name}
-                            href={link.href}
-                            onClick={() => setIsOpen(false)}
-                            className="hover:text-sky-400 transition"
+                            onClick={() => {
+                                setIsOpen(false);
+                                handleNavigation(link.href);
+                            }}
+                            className="hover:text-sky-400 transition text-left"
                         >
                             {link.name}
-                        </Link>
+                        </button>
                     ))}
 
-                    {/* MOBILE AUTH TOGGLE */}
+                    {/* MOBILE AUTH */}
                     <div className="mt-6 md:hidden">
                         <AuthButton />
                     </div>
+
                 </div>
             </div>
         </>

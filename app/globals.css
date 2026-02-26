@@ -16,3 +16,164 @@
   display: flex;
   width: max-content;
 }
+
+@keyframes slideUp {
+  from {
+    transform: translate(-50%, 30px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease forwards;
+}
+
+
+/* ===== LOADER ANIMATIONS ===== */
+
+@keyframes dropAndShift {
+  0% {
+    transform: translate(0px, 15px);
+  }
+
+  16.67% {
+    transform: translate(80px, 13px);
+  }
+
+  33.34% {
+    transform: translate(40px, 10px);
+  }
+
+  50.01% {
+    transform: translate(40px, -30px);
+  }
+
+  66.68% {
+    transform: translate(40px, 55px);
+  }
+
+  83.35% {
+    transform: translate(40px, 10px);
+  }
+
+  100% {
+    transform: translate(0px, 15px);
+  }
+}
+
+.Strich1 {
+  position: absolute;
+  width: 130px;
+  height: 50px;
+  background: #000;
+  border-radius: 25px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.Strich2 {
+  position: absolute;
+  width: 130px;
+  height: 50px;
+  background: #000;
+  border-radius: 25px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.bubble,
+.bubble1,
+.bubble2,
+.bubble3,
+.bubble4 {
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.bubble {
+  left: 15px;
+  background: radial-gradient(circle at 30% 30%, #ffb3c1, #e64980, #ff8787);
+  animation: dropAndShift 5s ease-in-out infinite;
+}
+
+.bubble1 {
+  left: 8px;
+  background: radial-gradient(circle at 30% 30%, #edb3ff, #ac49e6, #fb87ff);
+  animation: dropAndShift 6s ease-in-out infinite;
+}
+
+.bubble2 {
+  left: 12px;
+  background: radial-gradient(circle at 30% 30%, #b3d8ff, #4963e6, #87a7ff);
+  animation: dropAndShift 4s ease-in-out infinite;
+}
+
+.bubble3 {
+  left: 10px;
+  background: radial-gradient(circle at 30% 30%, #b3ffbc, #35a32f, #75ba61);
+  animation: dropAndShift 7s ease-in-out infinite;
+}
+
+.bubble4 {
+  left: 14px;
+  background: radial-gradient(circle at 30% 30%, #ffe8b3, #e6a649, #ffd87a);
+  animation: dropAndShift 5.5s ease-in-out infinite;
+}
+
+/* ===== LOADER CENTER FIX ===== */
+
+.loader-box {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== BUTTON SPINNER ===== */
+
+.loader-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid white;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== PROGRESS BAR ===== */
+
+@keyframes progress {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+.animate-progress {
+  animation: progress 2s linear forwards;
+}

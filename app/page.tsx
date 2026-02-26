@@ -2,7 +2,7 @@ import Image from "next/image";
 import AuthButton from "@/components/ui/AuthButton";
 import TechnologySecurity from "@/components/TechnologySecurity";
 import RatingsCarousel from "@/components/RatingsCarousel";
-import Footer from "@/components/Footer";
+
 
 export default function HomePage() {
   return (
@@ -219,7 +219,7 @@ bg-white/5 backdrop-blur-md overflow-hidden">
       {/* TECHNOLOGY SECURITY */}
       <TechnologySecurity />
       <RatingsCarousel />
-      <Footer />
+      
 
 
 
