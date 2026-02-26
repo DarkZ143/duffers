@@ -1,10 +1,51 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Github, Twitter, Linkedin, ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
+    const pathname = usePathname();
     const [email, setEmail] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [status, setStatus] = useState("");
+
+     if (pathname === "/login" || pathname === "/signup" || pathname.startsWith("/admin") || pathname.startsWith("/chat")) {
+        return null;
+    }
+
+    const handleSubscribe = async () => {
+        if (!email) {
+            setStatus("Enter email first ❌");
+            return;
+        }
+
+        setLoading(true);
+        setStatus("");
+
+        try {
+            const res = await fetch("/api/subscribe", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ email }),
+            });
+
+            if (res.ok) {
+                setStatus("Subscribed successfully 🚀");
+                setEmail("");
+            } else {
+                const data = await res.json();
+                setStatus(data.error || "Subscription failed ❌");
+            }
+        } catch {
+            setStatus("Server error ❌");
+        }
+
+        setLoading(false);
+    };
+
 
     return (
         <footer className="relative bg-black text-white overflow-hidden">
@@ -93,45 +134,69 @@ export default function Footer() {
                     </div>
 
                     {/* Newsletter */}
+
+
+
+                    {/* Newsletter */}
                     <div>
-                        <h4 className="font-semibold mb-5 text-white">Stay Connected</h4>
+                        <h4 className="font-semibold mb-5 text-white text-center md:text-left">
+                            Stay Connected
+                        </h4>
 
-                        <div className="relative p-px rounded-2xl
-            bg-linear-to-r from-sky-500/40 to-purple-500/40">
+                        <div className="p-6 rounded-2xl
+  bg-linear-to-r from-sky-500/10 to-purple-500/10
+  backdrop-blur-xl border border-white/10
+  shadow-xl">
 
-                            <div className="bg-black/60 backdrop-blur-xl
-              rounded-2xl p-4 border border-white/10">
+                            <p className="text-gray-400 text-sm mb-4">
+                                Get product updates & security insights.
+                            </p>
 
-                                <p className="text-gray-400 text-sm mb-4">
-                                    Get product updates & security insights.
-                                </p>
+                            {/* Input + Button */}
+                            <div className="flex flex-col gap-3">
 
-                                <div className="flex flex-col gap-3">
+                                {/* INPUT */}
+                                <input
+                                    type="email"
+                                    placeholder="Enter your email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    className="w-full px-4 py-2.5 rounded-xl
+    bg-white/10 border border-white/20
+    focus:outline-none focus:border-sky-400
+    focus:ring-1 focus:ring-sky-400/40
+    text-sm transition"
+                                />
 
-                                    <input
-                                        type="email"
-                                        placeholder="Enter your email"
-                                        value={email}
-                                        onChange={(e) => setEmail(e.target.value)}
-                                        className="px-4 py-2 rounded-xl
-                    bg-white/10 border border-white/20
-                    focus:outline-none focus:border-sky-400 text-sm"
-                                    />
-
-                                    <button
-                                        className="py-2 rounded-xl
-                    bg-linear-to-r from-sky-400 to-purple-500
-                    hover:scale-105 transition text-sm font-semibold"
-                                    >
-                                        Subscribe
-                                    </button>
-
-                                </div>
+                                {/* BUTTON BELOW */}
+                                <button
+                                    onClick={handleSubscribe}
+                                    disabled={loading}
+                                    className="w-full py-2.5 rounded-xl
+    bg-linear-to-r from-sky-400 to-purple-500
+    hover:scale-[1.02] active:scale-[0.98]
+    transition-all duration-200
+    text-sm font-semibold
+    disabled:opacity-60 disabled:cursor-not-allowed"
+                                >
+                                    {loading ? "Subscribing..." : "Subscribe"}
+                                </button>
 
                             </div>
 
-                        </div>
+                            {/* STATUS */}
+                            {status && (
+                                <p
+                                    className={`text-xs mt-3 ${status.includes("Subscribed")
+                                        ? "text-green-400"
+                                        : "text-red-400"
+                                        }`}
+                                >
+                                    {status}
+                                </p>
+                            )}
 
+                        </div>
                     </div>
 
                 </div>

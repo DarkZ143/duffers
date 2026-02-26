@@ -4,13 +4,20 @@ import Image from "next/image";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import AuthButton from "@/components/ui/AuthButton";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useRouteLoader } from "@/components/providers/RouteLoaderProvider";
 
 export default function Navbar() {
+
     const router = useRouter();
     const { show, hide } = useRouteLoader();
     const [isOpen, setIsOpen] = useState(false);
+    const pathname = usePathname();
+
+    // Hide navbar on auth pages
+    if (pathname === "/login" || pathname === "/signup" || pathname.startsWith("/admin") || pathname.startsWith("/chat")) {
+        return null;
+    }
 
     const navLinks = [
         { name: "Chat", href: "/chat" },
@@ -116,7 +123,7 @@ export default function Navbar() {
                 <div className="flex items-center justify-between p-5 border-b border-white/10">
                     <div className="flex items-center gap-3">
                         <Image
-                            src="/favicon.ico"
+                            src="/logo.png"
                             alt="logo"
                             width={36}
                             height={36}
